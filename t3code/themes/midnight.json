@@ -1,0 +1,20 @@
+{
+  "name": "Midnight",
+  "appearance": "dark",
+  "canvas": "#0a0a0c",
+  "accent": "#7aa2c8",
+  "colors": {
+    "text": "#d4d4d8",
+    "textMuted": "#8b8b93",
+    "sidebar": "#070709",
+    "chrome": "#070709",
+    "surface": "#111114",
+    "surfaceRaised": "#16161a",
+    "codeBackground": "#111114",
+    "terminalBackground": "#0a0a0c",
+    "terminalForeground": "#d4d4d8",
+    "border": "#1f1f24",
+    "sidebarBorder": "#18181c"
+  },
+  "css": ".chat-markdown { font-size: 15px !important; line-height: 1.6 !important; }"
+}

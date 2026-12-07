@@ -1,0 +1,27 @@
+{
+  "name": "Oxblood",
+  "appearance": "dark",
+  "canvas": "#140d0e",
+  "accent": "#e6c07b",
+  "colors": {
+    "text": "#e6dcdc",
+    "textMuted": "#a38f90",
+    "chrome": "#260e13",
+    "sidebar": "#2a1016",
+    "sidebarForeground": "#f0e2e2",
+    "sidebarMutedForeground": "#b08a8f",
+    "sidebarRowHover": "#3a1820",
+    "sidebarRowActive": "#451d26",
+    "sidebarRowSelected": "#4d212b",
+    "sidebarBorder": "#3d1a21",
+    "surface": "#1c1314",
+    "surfaceRaised": "#24181a",
+    "codeBackground": "#1a1112",
+    "terminalBackground": "#140d0e",
+    "terminalForeground": "#e6dcdc",
+    "terminalCursor": "#e6c07b",
+    "border": "#33221f",
+    "focus": "#e6c07b"
+  },
+  "css": ".chat-markdown { font-size: 15px !important; line-height: 1.6 !important; }\n[data-slot=\"sidebar-inner\"] { box-shadow: inset -2px 0 0 #e6c07b44; }\n[data-chat-header] { box-shadow: inset 0 2px 0 #e6c07b; }"
+}

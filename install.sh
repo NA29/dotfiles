@@ -57,6 +57,32 @@ echo "Copied: herdr-app"
 [[ -f "$HOME/.config/herdr-app/shared.json" ]] || echo '{"layout":"na29-islands"}' > "$HOME/.config/herdr-app/shared.json"
 [[ -d "$BACKUP_DIR" ]] && echo "Replaced files saved in $BACKUP_DIR"
 
+# 5c. T3 Code: merge the repo's settings into ~/.t3/userdata (copied, not linked: T3 Code saves by
+#     replacing files). JSON settings are deep-merged, repo values winning, so this Mac's own keys
+#     (binary paths, microphones, onboarding) stay. Keybindings and themes are replaced; old copies go
+#     to the backup folder. Quit T3 Code first, or it may write its in-memory settings back over these.
+#     After changing settings in the app, ./sync-t3code.sh copies them back into this repo.
+T3_USERDATA="${T3CODE_HOME:-$HOME/.t3}/userdata"
+mkdir -p "$T3_USERDATA/themes"
+python3 -I - "$DOTFILES/t3code" "$T3_USERDATA" <<'PY'
+import json, os, sys
+repo, live = sys.argv[1:3]
+def merge(base, over):
+    for k, v in over.items():
+        base[k] = merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return base
+for name in ("settings.json", "client-settings.json"):
+    path = os.path.join(live, name)
+    data = json.load(open(path)) if os.path.exists(path) else {}
+    merge(data, json.load(open(os.path.join(repo, name))))
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+PY
+rsync -a --backup --backup-dir="$BACKUP_DIR/.t3/userdata" \
+  "$DOTFILES/t3code/keybindings.json" "$DOTFILES/t3code/themes" "$T3_USERDATA/"
+echo "Merged: T3 Code settings, keybindings, themes"
+
 # 6. Codex: put the conversation name in the terminal title, so Herdr's sidebar can show it.
 #    Only this one setting; Codex rewrites the rest of config.toml itself, so it isn't tracked.
 python3 - "$HOME/.codex/config.toml" <<'PY'
@@ -128,6 +154,7 @@ Manual steps:
     Personal settings (Cmd+, in Herdr) are in ~/.config/herdr-app/rice.json.
     The wallpaper picker lists ~/Pictures/Images/Wallpapers (change the folder
     in Settings > Wallpaper); picking a macOS alert sound needs ffmpeg.
+  - T3 Code: restart it to load the merged settings, then sign in to your own providers.
   - Codex: on first start, trust the two new Herdr activity hooks it asks about.
   - Open a new terminal to load the shell config.
 EOF
