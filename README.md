@@ -16,7 +16,7 @@ exception is `herdr-app/`, which is copied (see below).
 ## Layout
 
 Each top-level folder is a package; its contents mirror paths under `~`. All are linked with
-Stow except `herdr-app/`, which is copied.
+Stow except `herdr-app/` and `t3code/`, which are copied.
 
 | Package | Links to |
 |---|---|
@@ -27,9 +27,15 @@ Stow except `herdr-app/`, which is copied.
 | `herdr-app/` | **Copied** to `~/.config/herdr-app/`: Herdr desktop app keys, settings, Rosé Pine theme, layouts (`na29-islands` is the main one), sounds and personal panels (`mods/my-*`, `mods/sleek-*`, `mods/tmux-prefix`) |
 | `opencode/` | `~/.config/opencode/herdr-app-status.js` + `tui.jsonc`: OpenCode reports its status to Herdr |
 | `claude/` | `~/.claude/CLAUDE.md`, `settings.json`, `statusline.sh`, `hooks/`, `skills/` |
+| `t3code/` | **Merged** into `~/.t3/userdata/`: T3 Code settings, UI prefs, keybindings, themes |
 
 `install.sh` also sets Codex's terminal title to the conversation name (`[tui] terminal_title` in
 `~/.codex/config.toml`) so Herdr's sidebar can show it; the rest of that file belongs to Codex.
+
+It also turns off idle sleep on the charger (`sudo pmset -c sleep 0`, asks for your password once), so
+T3 Connect's tunnel and SSH stay reachable from your phone. On battery the Mac sleeps as before, and
+closing the lid still sleeps it unless an external display is connected. A Mac that is already asleep
+needs one real wake (a key press, or `caffeinate -u -t 10`) before it is reachable.
 
 ### Herdr desktop app
 
@@ -52,6 +58,18 @@ stats and battery only show when those exist on the machine.
   `rsync -a herdr-app/.config/herdr-app/ ~/.config/herdr-app/`.
 - **For agents:** `herdr-app/.config/herdr-app/PERSONAL.md` explains how the personal UI is built
   (settings system, design rules, gotchas); `claude/.claude/CLAUDE.md` points agents to it.
+
+### T3 Code
+
+`t3code/` holds T3 Code's `settings.json` (default model, favorites, theme, providers),
+`client-settings.json` (UI preferences), `keybindings.json` and custom `themes/`. `install.sh`
+deep-merges the two settings files into `~/.t3/userdata/` (repo values win, so the machine's own
+binary paths and microphones stay) and copies keybindings and themes. Quit T3 Code before running it.
+
+- **Keeping the repo in sync:** after changing settings in the app, run `./sync-t3code.sh`, review
+  `git status`, and commit. It strips binary paths, microphone IDs and onboarding flags.
+- **Never tracked:** `secrets/`, the `.sqlite` databases, logs and window position. Provider logins
+  stay per person.
 
 `iterm/` is not a Stow package: import the color presets from iTerm's settings.
 

@@ -1,0 +1,27 @@
+{
+  "name": "Lagoon",
+  "appearance": "dark",
+  "canvas": "#0c1515",
+  "accent": "#f0a85a",
+  "colors": {
+    "text": "#d8e4e2",
+    "textMuted": "#8aa09c",
+    "chrome": "#0a2324",
+    "sidebar": "#0b2626",
+    "sidebarForeground": "#d8ecea",
+    "sidebarMutedForeground": "#7fa8a3",
+    "sidebarRowHover": "#123434",
+    "sidebarRowActive": "#164040",
+    "sidebarRowSelected": "#1a4747",
+    "sidebarBorder": "#1a3d3c",
+    "surface": "#111d1d",
+    "surfaceRaised": "#162525",
+    "codeBackground": "#0f1a1a",
+    "terminalBackground": "#0c1515",
+    "terminalForeground": "#d8e4e2",
+    "terminalCursor": "#f0a85a",
+    "border": "#1d3130",
+    "focus": "#f0a85a"
+  },
+  "css": ".chat-markdown { font-size: 15px !important; line-height: 1.6 !important; }\n[data-slot=\"sidebar-inner\"] { box-shadow: inset -2px 0 0 #f0a85a55; }\n[data-chat-header] { box-shadow: inset 0 2px 0 #f0a85a; }"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Harbor",
+  "appearance": "dark",
+  "canvas": "#0e1522",
+  "accent": "#7cb3ff",
+  "colors": {
+    "text": "#d6deeb",
+    "textMuted": "#8794aa",
+    "chrome": "#0b111c",
+    "sidebar": "#0b111c",
+    "sidebarForeground": "#d6deeb",
+    "sidebarMutedForeground": "#7d8aa1",
+    "sidebarRowHover": "#131c2b",
+    "sidebarRowActive": "#18233a",
+    "sidebarRowSelected": "#1c2942",
+    "sidebarBorder": "#141d2c",
+    "surface": "#131b2a",
+    "surfaceRaised": "#182234",
+    "border": "#1c2739",
+    "input": "#1c2739",
+    "codeBackground": "#111927",
+    "terminalBackground": "#0e1522",
+    "terminalForeground": "#d6deeb",
+    "terminalCursor": "#7cb3ff",
+    "terminalSelection": "#24365a",
+    "focus": "#7cb3ff"
+  },
+  "css": ".chat-markdown { font-size: 15px !important; line-height: 1.6 !important; }"
+}
